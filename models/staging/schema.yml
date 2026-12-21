@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_subscription_versions
+    columns:
+      - name: customer_id
+        tests: [not_null]
+      - name: mrr_cents
+        tests: [not_null]
+  - name: stg_invoice_lines
+    columns:
+      - name: invoice_line_id
+        tests: [not_null, unique]
+      - name: line_amount_cents
+        tests: [not_null]

@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: raw
+    schema: main
+    description: Landed extracts from the subscription-management and billing systems.
+    tables:
+      - name: raw_subscription_versions
+      - name: raw_invoice_lines
+      - name: close_periods
+      - name: prior_period_adjustments
+      - name: restatement_log

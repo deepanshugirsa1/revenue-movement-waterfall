@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: int_subscription_month
+    columns:
+      - name: mrr_cents
+        tests: [not_null]
+  - name: int_invoice_month
+    columns:
+      - name: recognized_cents
+        tests: [not_null]

@@ -1,0 +1,8 @@
+warehouse/
+data/raw/
+target/
+logs/
+dbt_packages/
+__pycache__/
+*.pyc
+.venv/

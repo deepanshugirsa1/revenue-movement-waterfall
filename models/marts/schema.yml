@@ -1,0 +1,41 @@
+version: 2
+models:
+  - name: fct_arr_snapshot
+    description: ARR per customer per month, dense across the calendar.
+    columns:
+      - name: customer_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: arr_cents
+        tests: [not_null]
+  - name: fct_arr_movement
+    description: Month-over-month ARR change, classified into the waterfall.
+    columns:
+      - name: movement_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['new', 'expansion', 'contraction', 'churn', 'reactivation', 'flat']
+      - name: movement_cents
+        tests: [not_null]
+  - name: fct_nrr_cohort
+    description: Trailing twelve-month NRR, derived twice and cross-checked.
+    columns:
+      - name: as_of_month
+        tests: [not_null, unique]
+      - name: nrr_direct
+        tests: [not_null]
+  - name: fct_revenue_reconciliation
+    description: Expected billing against recognized revenue, per customer-month.
+    columns:
+      - name: variance_reason
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['tied', 'not_yet_invoiced', 'unexplained']
+  - name: fct_prior_period_adjustment
+    description: Invoices that arrived after close, carried to the open period.
+    columns:
+      - name: invoice_line_id
+        tests: [not_null, unique]

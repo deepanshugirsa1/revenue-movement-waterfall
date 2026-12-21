@@ -1,0 +1,110 @@
+{
+  "customers": 120000,
+  "close_through": "2026-10-01",
+  "timings_sec": {
+    "generate": 70.26,
+    "load_subscriptions": 0.23,
+    "dbt_build_pre_close": 8.74,
+    "dbt_build_after_close": 8.5
+  },
+  "subscription_versions": 321559,
+  "load_batch_1": {
+    "batch": "batch-1",
+    "offered": 1615048,
+    "inserted": 1615048,
+    "already_present_skipped": 0,
+    "deferred_to_adjustment": 0,
+    "seconds": 1.645,
+    "rows_per_sec": 981981
+  },
+  "replay_batch_1": {
+    "batch": "batch-1-replay",
+    "offered": 1615048,
+    "inserted": 0,
+    "already_present_skipped": 1615048,
+    "deferred_to_adjustment": 0,
+    "seconds": 0.667,
+    "rows_per_sec": 2420423
+  },
+  "reconciliation_before_close": {
+    "tied": {
+      "customer_months": 2154194,
+      "variance_cents": 0
+    },
+    "not_yet_invoiced": {
+      "customer_months": 53391,
+      "variance_cents": -3532692300
+    }
+  },
+  "closed_periods": 34,
+  "load_batch_2_late": {
+    "batch": "batch-2-late",
+    "offered": 55587,
+    "inserted": 53587,
+    "already_present_skipped": 0,
+    "deferred_to_adjustment": 2000,
+    "seconds": 0.105,
+    "rows_per_sec": 530727
+  },
+  "reconciliation_after_close": {
+    "tied": {
+      "customer_months": 2207585,
+      "variance_cents": 0
+    }
+  },
+  "row_counts": {
+    "raw_invoice_lines": 1668635,
+    "int_invoice_month": 2228977,
+    "fct_arr_snapshot": 4231080,
+    "fct_arr_movement": 4231080,
+    "fct_revenue_reconciliation": 2207585
+  },
+  "total_rows_modeled": 14567357,
+  "movement_mix": {
+    "flat": {
+      "customer_months": 3751553,
+      "arr_cents": 0
+    },
+    "expansion": {
+      "customer_months": 139864,
+      "arr_cents": 31777717200
+    },
+    "contraction": {
+      "customer_months": 61705,
+      "arr_cents": -11671710000
+    },
+    "reactivation": {
+      "customer_months": 2455,
+      "arr_cents": 1628859600
+    },
+    "new": {
+      "customer_months": 111124,
+      "arr_cents": 64249249200
+    },
+    "churn": {
+      "customer_months": 46849,
+      "arr_cents": -32125706400
+    }
+  },
+  "latest_month": {
+    "2026-12-01": {
+      "arr_dollars": 576512064.0,
+      "customers": 73136
+    }
+  },
+  "nrr_latest": {
+    "as_of_month": "2026-12-01",
+    "cohort_customers": 79029,
+    "nrr_direct": 0.909985,
+    "nrr_from_movement": 0.909985,
+    "derivations_agree": true
+  },
+  "prior_period_adjustments": {
+    "lines": 2000,
+    "amount_dollars": 1337821.25,
+    "original_periods": 1,
+    "target_periods": 1
+  },
+  "closed_period_writes": 0,
+  "ingest_rows_per_sec": 954648
+}
