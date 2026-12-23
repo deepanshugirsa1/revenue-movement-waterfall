@@ -27,6 +27,13 @@ jobs:
           assert "unexplained" not in r["reconciliation_after_close"], "unexplained variance"
           assert r["nrr_latest"]["derivations_agree"], "NRR derivations disagree"
           assert r["replay_batch_1"]["inserted"] == 0, "replay was not idempotent"
+          assert r["rollup_residual_usd_cents_max"] == 0, "regions do not sum to the global total"
+          assert r["lines_in_more_than_one_region"] == 0, "a line is owned by two regions"
+          assert r["cross_region_quarantined"] > 0, "the residency check caught nothing"
+          assert r["fx"]["closed_months_using_a_post_close_rate"] == 0, "a closed month was restated by FX"
+          assert r["fx"]["closed_months_with_a_withheld_later_rate"] > 0, "the FX freeze was never exercised"
+          assert r["fx"]["usd_only_variances"] == 0, "the tie-out did not survive conversion"
+          assert all(v["variance_usd_cents"] == 0 for v in r["regions"].values()), "a region does not tie"
           print("gates ok")
           PY
       - uses: actions/upload-artifact@v4

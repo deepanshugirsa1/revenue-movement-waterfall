@@ -47,6 +47,13 @@ def main():
         con, f"{RAW}/source_subscription_versions.parquet")
     report["timings_sec"]["load_subscriptions"] = round(time.perf_counter() - t0, 2)
 
+    # Version 1 rates only: this is what was known before the close.
+    con.execute(f"""create or replace temp view fx_v1 as
+                    select * from read_parquet('{RAW}/source_fx_rates.parquet')
+                    where rate_version = 1""")
+    con.execute(f"copy (select * from fx_v1) to '{RAW}/fx_v1.parquet' (format parquet)")
+    report["fx_load_v1"] = ingest.load_fx_rates(con, f"{RAW}/fx_v1.parquet", "fx-v1")
+
     report["load_batch_1"] = ingest.load_invoice_batch(
         con, f"{RAW}/source_invoice_lines_batch1.parquet", "batch-1")
     report["replay_batch_1"] = ingest.load_invoice_batch(
@@ -58,6 +65,9 @@ def main():
     report["reconciliation_before_close"] = recon_summary(con)
 
     report["closed_periods"] = ingest.close_period(con, a.close_through)
+    # The corrected rates arrive AFTER the close. They must not move a closed month.
+    report["fx_load_v2_after_close"] = ingest.load_fx_rates(
+        con, f"{RAW}/source_fx_rates.parquet", "fx-v2-late")
     report["load_batch_2_late"] = ingest.load_invoice_batch(
         con, f"{RAW}/source_invoice_lines_batch2.parquet", "batch-2-late")
     con.close()
@@ -73,6 +83,8 @@ def main():
         "fct_arr_snapshot": q("select count(*) from fct_arr_snapshot")[0][0],
         "fct_arr_movement": q("select count(*) from fct_arr_movement")[0][0],
         "fct_revenue_reconciliation": q("select count(*) from fct_revenue_reconciliation")[0][0],
+        "fct_region_reconciliation": q("select count(*) from fct_region_reconciliation")[0][0],
+        "int_fx_effective": q("select count(*) from int_fx_effective")[0][0],
     }
     report["total_rows_modeled"] = sum(report["row_counts"].values())
     report["movement_mix"] = {
@@ -93,6 +105,36 @@ def main():
     report["prior_period_adjustments"] = {
         "lines": ppa[0], "amount_dollars": round((ppa[1] or 0) / 100, 2),
         "original_periods": ppa[2], "target_periods": ppa[3]}
+    report["regions"] = {
+        r[0]: {"customers": r[1], "currencies": r[2],
+               "recognized_usd_dollars": round((r[3] or 0) / 100, 2),
+               "variance_usd_cents": r[4]}
+        for r in q("""select region, count(distinct customer_id),
+                             count(distinct billing_currency),
+                             sum(recognized_usd_cents), sum(variance_usd_cents)
+                      from fct_revenue_reconciliation group by 1 order by 1""")}
+    report["rollup_residual_usd_cents_max"] = q(
+        "select coalesce(max(abs(rollup_residual_usd_cents)), 0) from fct_region_reconciliation")[0][0]
+    report["cross_region_quarantined"] = q(
+        "select count(*) from quarantine_cross_region")[0][0]
+    report["lines_in_more_than_one_region"] = q("""
+        select count(*) from (select invoice_line_id from raw_invoice_lines
+                              group by 1 having count(distinct region) > 1)""")[0][0]
+    report["fx"] = {
+        "currencies": q("select count(distinct currency) from raw_fx_rates")[0][0],
+        "rate_rows_loaded": q("select count(*) from raw_fx_rates")[0][0],
+        "closed_months_with_a_withheld_later_rate": q("""
+            select count(*) from int_fx_effective
+            where is_frozen and later_versions_withheld > 0""")[0][0],
+        "closed_months_using_a_post_close_rate": q("""
+            select count(*) from int_fx_effective f
+            join close_periods c on c.period_month = f.rate_month
+            where c.status='closed'
+              and f.effective_version > coalesce(c.fx_rate_version_at_close, 1)""")[0][0],
+        "usd_only_variances": q("""
+            select count(*) from fct_revenue_reconciliation
+            where variance_cents = 0 and variance_usd_cents <> 0""")[0][0],
+    }
     report["closed_period_writes"] = q("""
         select count(*) from raw_invoice_lines l
         join close_periods c on c.period_month = date_trunc('month', l.period_start)

@@ -2,109 +2,156 @@
   "customers": 120000,
   "close_through": "2026-10-01",
   "timings_sec": {
-    "generate": 70.26,
-    "load_subscriptions": 0.23,
-    "dbt_build_pre_close": 8.74,
-    "dbt_build_after_close": 8.5
+    "generate": 72.68,
+    "load_subscriptions": 0.3,
+    "dbt_build_pre_close": 11.84,
+    "dbt_build_after_close": 11.68
   },
-  "subscription_versions": 321559,
+  "subscription_versions": 321061,
+  "fx_load_v1": {
+    "batch": "fx-v1",
+    "offered": 252,
+    "inserted": 252,
+    "late_versions_on_closed_periods_held": 0
+  },
   "load_batch_1": {
     "batch": "batch-1",
-    "offered": 1615048,
-    "inserted": 1615048,
+    "offered": 1621211,
+    "inserted": 1618787,
     "already_present_skipped": 0,
     "deferred_to_adjustment": 0,
-    "seconds": 1.645,
-    "rows_per_sec": 981981
+    "quarantined_cross_region": 2424,
+    "seconds": 2.58,
+    "rows_per_sec": 628471
   },
   "replay_batch_1": {
     "batch": "batch-1-replay",
-    "offered": 1615048,
+    "offered": 1621211,
     "inserted": 0,
-    "already_present_skipped": 1615048,
+    "already_present_skipped": 1618787,
     "deferred_to_adjustment": 0,
-    "seconds": 0.667,
-    "rows_per_sec": 2420423
+    "quarantined_cross_region": 2424,
+    "seconds": 1.507,
+    "rows_per_sec": 1075942
   },
   "reconciliation_before_close": {
     "tied": {
-      "customer_months": 2154194,
+      "customer_months": 2151916,
       "variance_cents": 0
     },
     "not_yet_invoiced": {
-      "customer_months": 53391,
-      "variance_cents": -3532692300
+      "customer_months": 53420,
+      "variance_cents": -5443904615
     }
   },
   "closed_periods": 34,
+  "fx_load_v2_after_close": {
+    "batch": "fx-v2-late",
+    "offered": 256,
+    "inserted": 4,
+    "late_versions_on_closed_periods_held": 4
+  },
   "load_batch_2_late": {
     "batch": "batch-2-late",
-    "offered": 55587,
-    "inserted": 53587,
+    "offered": 55743,
+    "inserted": 53659,
     "already_present_skipped": 0,
     "deferred_to_adjustment": 2000,
-    "seconds": 0.105,
-    "rows_per_sec": 530727
+    "quarantined_cross_region": 84,
+    "seconds": 0.581,
+    "rows_per_sec": 96000
   },
   "reconciliation_after_close": {
     "tied": {
-      "customer_months": 2207585,
+      "customer_months": 2205336,
       "variance_cents": 0
     }
   },
   "row_counts": {
-    "raw_invoice_lines": 1668635,
-    "int_invoice_month": 2228977,
-    "fct_arr_snapshot": 4231080,
-    "fct_arr_movement": 4231080,
-    "fct_revenue_reconciliation": 2207585
+    "raw_invoice_lines": 1672446,
+    "int_invoice_month": 2226820,
+    "fct_arr_snapshot": 4232160,
+    "fct_arr_movement": 4232160,
+    "fct_revenue_reconciliation": 2205336,
+    "fct_region_reconciliation": 252,
+    "int_fx_effective": 252
   },
-  "total_rows_modeled": 14567357,
+  "total_rows_modeled": 14569426,
   "movement_mix": {
     "flat": {
-      "customer_months": 3751553,
+      "customer_months": 3752997,
       "arr_cents": 0
     },
     "expansion": {
-      "customer_months": 139864,
-      "arr_cents": 31777717200
+      "customer_months": 139447,
+      "arr_cents": 48899236680
     },
     "contraction": {
-      "customer_months": 61705,
-      "arr_cents": -11671710000
+      "customer_months": 61633,
+      "arr_cents": -17916615840
     },
     "reactivation": {
-      "customer_months": 2455,
-      "arr_cents": 1628859600
+      "customer_months": 2420,
+      "arr_cents": 2447885460
     },
     "new": {
-      "customer_months": 111124,
-      "arr_cents": 64249249200
+      "customer_months": 111165,
+      "arr_cents": 98651602500
     },
     "churn": {
-      "customer_months": 46849,
-      "arr_cents": -32125706400
+      "customer_months": 46938,
+      "arr_cents": -48859233180
     }
   },
   "latest_month": {
     "2026-12-01": {
-      "arr_dollars": 576512064.0,
-      "customers": 73136
+      "arr_dollars": 890289207.6,
+      "customers": 73042
     }
   },
   "nrr_latest": {
     "as_of_month": "2026-12-01",
-    "cohort_customers": 79029,
-    "nrr_direct": 0.909985,
-    "nrr_from_movement": 0.909985,
+    "cohort_customers": 79145,
+    "nrr_direct": 0.912062,
+    "nrr_from_movement": 0.912062,
     "derivations_agree": true
   },
   "prior_period_adjustments": {
     "lines": 2000,
-    "amount_dollars": 1337821.25,
+    "amount_dollars": 2114116.31,
     "original_periods": 1,
     "target_periods": 1
   },
+  "regions": {
+    "APAC": {
+      "customers": 31741,
+      "currencies": 3,
+      "recognized_usd_dollars": 342794099.77,
+      "variance_usd_cents": 0
+    },
+    "EMEA": {
+      "customers": 36395,
+      "currencies": 2,
+      "recognized_usd_dollars": 395868780.14,
+      "variance_usd_cents": 0
+    },
+    "NA": {
+      "customers": 49424,
+      "currencies": 2,
+      "recognized_usd_dollars": 525496624.99,
+      "variance_usd_cents": 0
+    }
+  },
+  "rollup_residual_usd_cents_max": 0,
+  "cross_region_quarantined": 4932,
+  "lines_in_more_than_one_region": 0,
+  "fx": {
+    "currencies": 7,
+    "rate_rows_loaded": 256,
+    "closed_months_with_a_withheld_later_rate": 4,
+    "closed_months_using_a_post_close_rate": 0,
+    "usd_only_variances": 0
+  },
   "closed_period_writes": 0,
-  "ingest_rows_per_sec": 954648
+  "ingest_rows_per_sec": 530513
 }

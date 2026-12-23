@@ -20,7 +20,9 @@ select
     line_type,
     invoice_status,
     issued_at,
-    exported_at
+    exported_at,
+    region,
+    billing_currency
 from ranked
 where rn = 1
   and invoice_status not in ('void', 'draft')

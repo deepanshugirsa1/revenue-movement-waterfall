@@ -51,3 +51,30 @@ record) with recognized revenue (from invoices), per customer-month.
   still a draft. Legitimate, and it disappears when the invoice finalizes.
 - `unexplained` — anything else. `tests/assert_revenue_tie_out.sql` fails the
   build if a single one exists.
+
+
+## Currency
+
+Amount columns on the sources are **minor units of the customer's billing
+currency**, not cents of USD. A customer is billed in one currency, set in one
+region, and list price is set locally rather than converted, which is how
+subscription pricing actually works.
+
+`rate_usd_ppm` is USD per one unit of that currency in integer micro units
+(1e6). Integers, not floats: conversion is
+`(amount_minor * rate_usd_ppm) // 1000000`, applied with the same rule at the
+same grain on both the expected and the recognized side, so a tie in local
+currency is still a tie in USD. A float rate loses the cent and the tie-out
+stops meaning anything.
+
+`int_fx_effective` decides the one rate a currency-month reports at: the
+version frozen at close for a closed month, the latest version for an open one.
+`assert_usd_tie_out.sql` fails the build if any customer-month ties locally but
+not after conversion.
+
+## Region
+
+`region` is where the customer's data is produced and stored (NA, EMEA, APAC).
+`fct_region_reconciliation` carries each region's own expected and recognized
+totals in local currency and in USD, the global roll-up, and
+`rollup_residual_usd_cents`, which must be zero.

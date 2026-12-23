@@ -9,3 +9,5 @@ sources:
       - name: close_periods
       - name: prior_period_adjustments
       - name: restatement_log
+      - name: raw_fx_rates
+      - name: quarantine_cross_region

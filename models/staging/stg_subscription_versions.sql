@@ -11,5 +11,7 @@ select
     mrr_cents,
     term,
     status,
+    region,
+    billing_currency,
     date_trunc('month', valid_from) as valid_from_month
 from {{ source('raw', 'raw_subscription_versions') }}
